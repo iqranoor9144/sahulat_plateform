@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { wallet, topup, pay, receipt } from '../controllers/paymentController.js';
+import { protect } from '../middlewares/authMiddleware.js';
+import { allowRoles } from '../middlewares/roleMiddleware.js';
+const r = Router();
+r.use(protect);
+r.get('/wallet', allowRoles('customer'), wallet);
+r.post('/topup', allowRoles('customer'), topup);
+r.post('/pay', allowRoles('customer'), pay);
+r.get('/receipt/:bookingId', receipt);
+export default r;

@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { apply, myProfile, list, review, publicProfile } from '../controllers/providerController.js';
+import { protect } from '../middlewares/authMiddleware.js';
+import { allowRoles } from '../middlewares/roleMiddleware.js';
+import { uploadDocs } from '../middlewares/uploadMiddleware.js';
+const r = Router();
+r.use(protect);
+r.post('/apply', allowRoles('provider'), (req, res, next) => uploadDocs(req, res, (e) => (e ? next(e) : next())), apply);
+r.get('/me', allowRoles('provider'), myProfile);
+r.get('/', allowRoles('admin'), list);
+r.patch('/:id/review', allowRoles('admin'), review);
+r.get('/public/:userId', publicProfile);
+export default r;

@@ -1,0 +1,10 @@
+import api from './api';
+export const catalogApi = () => api.get('/bookings/catalog').then((r) => r.data);
+export const createBookingApi = (d) => api.post('/bookings', d).then((r) => r.data.booking);
+export const myBookingsApi = (params) => api.get('/bookings', { params }).then((r) => r.data.bookings);
+export const bookingApi = (id) => api.get(`/bookings/${id}`).then((r) => r.data.booking);
+export const statusApi = (id, status, note) => api.patch(`/bookings/${id}/status`, { status, note }).then((r) => r.data.booking);
+export const payApi = (bookingId, key) => api.post('/payments/pay', { bookingId }, { headers: { 'Idempotency-Key': key } }).then((r) => r.data);
+export const topupApi = (amount, key) => api.post('/payments/topup', { amount }, { headers: { 'Idempotency-Key': key } }).then((r) => r.data);
+export const walletApi = () => api.get('/payments/wallet').then((r) => r.data);
+export const receiptApi = (id) => api.get(`/payments/receipt/${id}`).then((r) => r.data.receipt);

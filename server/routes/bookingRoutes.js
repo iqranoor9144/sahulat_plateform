@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { catalog, create, mine, getOne, history, updateStatus } from '../controllers/bookingController.js';
+import { protect } from '../middlewares/authMiddleware.js';
+import { allowRoles } from '../middlewares/roleMiddleware.js';
+import { loadBooking } from '../middlewares/ownershipMiddleware.js';
+const r = Router();
+r.use(protect);
+r.get('/catalog', catalog);
+r.post('/', allowRoles('customer'), create);
+r.get('/', allowRoles('customer', 'provider'), mine);
+r.get('/:id', loadBooking(), getOne);
+r.get('/:id/history', loadBooking(), history);
+r.patch('/:id/status', loadBooking(), updateStatus);
+export default r;
